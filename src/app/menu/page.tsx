@@ -1,15 +1,27 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
-import HalloweenSkin from "@/components/seasonal/HalloweenSkin";
 import Link from "next/link";
-import { menuCategories } from "@/data/colattaoMenu";
+import { menuCategories as baseCategories, type MenuCategory } from "@/data/colattaoMenu";
 import appTheme from "@/config/theme";
-import AutumnAtmosphere from "@/components/autumn/AutumnAtmosphere";
-import FallPromo from "@/components/autumn/FallPromo";
-import autumnStyles from "@/components/autumn/autumn.module.css";
 import ColattaoGuestNoteForm from "@/components/ColattaoGuestNoteForm";
-import FallDrinkItem from "@/components/autumn/FallDrinkItem";
 import { SITE_URL, SITE_NAME, BRAND_LINKS } from "@/config/site";
+
+import { ChristmasLights, ChristmasPromo, ChristmasShelf, WinterDrinkItem } from "@/components/christmas/ChristmasMenu";
+import christmas from "@/components/christmas/christmas.module.css";
+
+const winterDrinks: MenuCategory = {
+  // Keep the original hash for old printed QR links and the separate Fall Rush game.
+  id: "fall-drinks",
+  title: "Winter Drinks",
+  note: "Seasonal favorites · Ask us for prices",
+  items: [
+    { name: "The Nutcracker", price: null, description: "White chocolate, macadamia and cinnamon." },
+    { name: "Classic Peppermint Mocha", price: null, description: "Dark chocolate sauce, peppermint syrup and optional whipped topping." },
+    { name: "Gingerbread Matcha", price: null, description: "Matcha, shortbread syrup, house-made ginger syrup and vanilla cold foam." },
+    { name: "Amaretto Cappuccino", price: null, description: "Amaretto syrup, cappuccino and panela topping." },
+  ],
+};
+const menuCategories = baseCategories.map((category) => category.id === winterDrinks.id ? winterDrinks : category);
 
 export const metadata: Metadata = {
   title: "Menu — Espresso, Matcha, Lattes & Pastries in Virginia Beach",
@@ -191,6 +203,7 @@ function InstagramGlyph() {
 function BottomSignature() {
   return (
     <section className="mt-10 px-4 pb-12">
+      <ChristmasLights variant="footer" />
       <p className="sr-only">
         Colattao. Follow us on Instagram. Powered by Fina Calle.
       </p>
@@ -278,8 +291,7 @@ function BottomSignature() {
 
 export default function MenuPage() {
   return (
-    <main className={`${autumnStyles.page} relative isolate mx-auto flex min-h-dvh w-full max-w-[470px] flex-col bg-colattao-page text-[var(--col-parchment)]`}>
-      <HalloweenSkin brand="colattao" />
+    <main className={`${christmas.page} relative isolate mx-auto flex min-h-dvh w-full max-w-[470px] flex-col bg-colattao-page text-[var(--col-parchment)]`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildMenuJsonLd()) }}
@@ -315,7 +327,7 @@ export default function MenuPage() {
           </Link>
         </nav>
       </header>
-      <FallPromo />
+      <ChristmasPromo />
       <div className="pointer-events-none absolute inset-0 z-0">
         <Image
           src="/assets/colattao/menu/menu-eldorado-04.png"
@@ -371,19 +383,20 @@ export default function MenuPage() {
           </details>
         </section>
 
-        {menuCategories.map((category) => {
+        {menuCategories.map((category, index) => {
+          const isWinter = category.id === winterDrinks.id;
           const accent = CATEGORY_ACCENTS[category.id];
           const texture = CATEGORY_TEXTURES[category.id] ?? DEFAULT_CATEGORY_TEXTURE;
           return (
-            <div key={category.id} className={autumnStyles.cardWrap} data-fall-card={category.id === "fall-drinks" ? "" : undefined}>
-              <div className={autumnStyles.cardSurface}>
-              {category.id === "fall-drinks" ? <AutumnAtmosphere /> : null}
+            <div key={category.id} className="space-y-4">
+              {index === 1 && <ChristmasShelf />}
+              {index === 4 && <div aria-hidden="true" className={christmas.garland} />}
             <section
               id={category.id}
-              className={`${category.id === "fall-drinks" ? autumnStyles.fallCard : ""} menu-card relative scroll-mt-32 overflow-hidden rounded-3xl border border-[#d2b27a]/55 px-5 pb-5 pt-5 shadow-[0_14px_30px_-18px_rgba(27,14,8,0.55)] ring-1 ring-[#fff3d6]/35`}
+              className={`${christmas.category} ${isWinter ? christmas.winterCard : ""} menu-card relative scroll-mt-32 overflow-hidden rounded-3xl border border-[#d2b27a]/55 px-5 pb-5 pt-5 shadow-[0_14px_30px_-18px_rgba(27,14,8,0.55)] ring-1 ring-[#fff3d6]/35`}
             >
               {/* Keep the original textures on the other categories. */}
-              {category.id !== "fall-drinks" && (
+              {!isWinter && (
               <div className="pointer-events-none absolute inset-0 z-0">
                 <Image
                   src={texture}
@@ -398,12 +411,13 @@ export default function MenuPage() {
               </div>
               )}
 
-              <div className={`relative z-10 text-center ${category.id === "fall-drinks" ? autumnStyles.fallHeading : ""}`}>
+              <div className="relative z-10"><ChristmasLights /></div>
+              <div className={`relative z-10 text-center ${isWinter ? christmas.winterHeading : ""}`}>
                 <p
                   className="text-[10px] uppercase text-[var(--col-gold-deep)]"
                   style={{ letterSpacing: "0.32em" }}
                 >
-                  Menu
+                  {isWinter ? "Colattao · Winter Menu" : "Menu"}
                 </p>
                 {accent && (
                   <Image
@@ -422,6 +436,7 @@ export default function MenuPage() {
                   {category.title}
                 </h2>
                 <div className="ceramic-rule mx-auto mt-2 w-2/3" />
+                {isWinter && <p className={christmas.invite}>Baby, it’s cold outside</p>}
                 {category.note && (
                   <p className="mt-2 text-[11px] italic text-[var(--col-espresso-3)]/75">
                     {category.note}
@@ -429,9 +444,9 @@ export default function MenuPage() {
                 )}
               </div>
 
-              <ul className={`relative mt-4 space-y-3 ${category.id === "fall-drinks" ? "" : "z-10"}`}>
+              <ul className={`relative z-10 mt-4 ${isWinter ? "" : "space-y-3"}`}>
                 {category.items.map((item) => {
-                  if (category.id === "fall-drinks") return <FallDrinkItem key={item.name} item={item} />;
+                  if (isWinter) return <WinterDrinkItem key={item.name} item={item} />;
                   const itemDetail = ITEM_DETAILS[item.name];
                   const hasCombinedDetails =
                     Boolean(itemDetail) ||
@@ -489,7 +504,6 @@ export default function MenuPage() {
                 })}
               </ul>
             </section>
-              </div>
             </div>
           );
         })}
