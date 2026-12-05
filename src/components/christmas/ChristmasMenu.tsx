@@ -25,9 +25,9 @@ const bulbRows = swag.slice(0, -1).flatMap(([a], segment) => {
     x: a+(b-a)*t, y: 10+2*(1-t)*t*33, angle: -10+7*((i+segment)%4),
   }));
 });
-function HorizontalWire({ id, bottom=false, pattern=false }: { id: string; bottom?: boolean; pattern?: boolean }) {
+function HorizontalWire({ id, pattern=false }: { id: string; pattern?: boolean }) {
   return (
-    <svg className={bottom ? styles.bottomWire : styles.topWire} viewBox="0 0 480 54"
+    <svg className={styles.topWire} viewBox="0 0 480 54"
       aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id={`${id}-halo`}>
@@ -38,15 +38,18 @@ function HorizontalWire({ id, bottom=false, pattern=false }: { id: string; botto
         </radialGradient>
         <path id={`${id}-cord`} d="M4 10 Q60 43 119 10 Q179 43 238 10 Q297 43 356 10 Q418 43 476 10"/>
       </defs>
-      <use href={`#${id}-cord`} fill="none" stroke="#160d0a" strokeWidth="2.7" transform="translate(0 1.3)" opacity=".37" />
-      <use href={`#${id}-cord`} fill="none" stroke="#332721" strokeWidth="1.85" />
-      <use href={`#${id}-cord`} fill="none" stroke="#a0835a" strokeWidth=".52" transform="translate(0 -.48)" />
+      {swag.slice(0, -1).map(([x],index)=><image key={x}
+        href={`${artPath}/garland-wire-swag.webp`} x={x-4} y="0"
+        width={swag[index+1][0]-x+8} height="43" preserveAspectRatio="none" />)}
+      <use href={`#${id}-cord`} fill="none" stroke="#160d0a" strokeWidth="2.7" transform="translate(0 1.3)" opacity=".28" />
+      <use href={`#${id}-cord`} fill="none" stroke="#2c291d" strokeWidth="1.42" strokeDasharray="14 5 8 4" />
+      <use href={`#${id}-cord`} fill="none" stroke="#9a7850" strokeWidth=".46" strokeDasharray="14 5 8 4" transform="translate(0 -.48)" />
       {swag.map(([x,y])=><g key={x} transform={`translate(${x} ${y})`}>
         <circle r="2.3" fill="#432c20"/><circle cx="-.45" cy="-.6" r=".79" fill="#d0a36e"/>
       </g>)}
       {bulbRows.map(({x,y,angle},index)=><g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
         <path d="M0 -1v4" stroke="#332721" strokeWidth="1.45"/><rect x="-2" y="1.8" width="4" height="3.3" rx=".7" fill="#47352a"/>
-        <g className={pattern ? styles.patternBulb : undefined} style={pattern ? { animationDelay: `${index % 8 * .46 + (bottom ? 2 : 0)}s` } : undefined}>
+        <g className={pattern ? styles.patternBulb : undefined} style={pattern ? { animationDelay: `${1.08 + index * .145}s` } : undefined}>
           <ellipse cy="7.9" rx="11" ry="10" fill={`url(#${id}-halo)`}/>
           <path d="M-1.9 4.7Q-2.7 7 0 12.6Q2.7 7 1.9 4.7Z" fill={`url(#${id}-glass)`} stroke="#dc9d4c" strokeWidth=".46"/>
           <path d="M-.9 6L-.7 8.5" stroke="#fffdf1" strokeWidth=".54" strokeLinecap="round"/>
@@ -60,7 +63,6 @@ export function ChristmasLights({ id, pattern=false }: { id: string; pattern?: b
   return <div aria-hidden="true" className={styles.lights} data-light-frame={id} data-pattern={pattern ? "on" : undefined}>
     <span className={styles.leftWire}/><span className={styles.rightWire}/>
     <HorizontalWire id={`${id}-top`} pattern={pattern}/>
-    <HorizontalWire id={`${id}-base`} bottom pattern={pattern}/>
   </div>;
 }
 
