@@ -49,7 +49,10 @@ function HorizontalWire({ id, pattern=false }: { id: string; pattern?: boolean }
       </g>)}
       {bulbRows.map(({x,y,angle},index)=><g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
         <path d="M0 -1v4" stroke="#332721" strokeWidth="1.45"/><rect x="-2" y="1.8" width="4" height="3.3" rx=".7" fill="#47352a"/>
-        <g className={pattern ? styles.patternBulb : undefined} style={pattern ? { animationDelay: `${1.08 + index * .145}s` } : undefined}>
+        <g className={pattern ? styles.patternBulb : undefined} style={pattern ? {
+          // Match the iteration count to each negative phase offset so every bulb settles at 15s.
+          animationDelay: `${-index * .3125}s`, animationIterationCount: 3 + index / 16,
+        } : undefined}>
           <ellipse cy="7.9" rx="11" ry="10" fill={`url(#${id}-halo)`}/>
           <path d="M-1.9 4.7Q-2.7 7 0 12.6Q2.7 7 1.9 4.7Z" fill={`url(#${id}-glass)`} stroke="#dc9d4c" strokeWidth=".46"/>
           <path d="M-.9 6L-.7 8.5" stroke="#fffdf1" strokeWidth=".54" strokeLinecap="round"/>
@@ -80,10 +83,6 @@ export function ChristmasPromo() {
       <a href="#fall-drinks" className={styles.promoLink}>
         Explore winter drinks <span aria-hidden="true">↓</span>
       </a>
-      <label className={styles.motionControl}>
-        <input type="checkbox" defaultChecked data-light-motion />
-        Animate lights
-      </label>
     </section>
   );
 }

@@ -13,30 +13,26 @@
 }
 .leftWire { left:0; }
 .rightWire { right:0; transform:scaleX(-1); }
-.patternBulb { animation: StringGlow 5.6s ease-in-out infinite both; }
+.patternBulb { opacity:.92; animation: StringGlow 5s ease-in-out 3 backwards; }
 @keyframes StringGlow {
-  0%, 38%, 100% {opacity:.26;}
-  17% {opacity:1; filter:drop-shadow(0 0 3px #ffb53f);}
+  0%, 100% {opacity:.34;}
+  23% {opacity:1; filter:drop-shadow(0 0 3px #ffb53f);}
+  54% {opacity:.36;}
 }
 .lights[data-pattern="on"] :is(.leftWire,.rightWire)::after {
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg,transparent 38%, #ffc460 47%, #fff3b6 50%, #ffd786 53%, transparent 63%) 0 0/100% 210% no-repeat;
+  content:""; position:absolute; inset:0; opacity:0;
+  background:linear-gradient(180deg,transparent 24%, #ffc460 39%, #fff3b6 50%, #ffd786 59%, transparent 76%) 0 0/100% 210% no-repeat;
   mask:url("/assets/colattao/menu/christmas/vertical-bulb-mask.svg") left top / 20px 98px repeat-y;
-  animation: SideGlow 5.6s linear infinite both;
+  animation: SideGlow 5s ease-in-out 3 backwards;
 }
-.lights[data-pattern="on"] .rightWire::after {animation-direction:reverse; animation-delay:2.9s;}
+.lights[data-pattern="on"] .rightWire::after {animation-delay:-2.5s; animation-iteration-count:3.5;}
 @keyframes SideGlow {
-  0% {background-position:0 140%; opacity:0;}
-  13% {opacity:.92;}
-  38% {background-position:0 -40%; opacity:.92;}
-  48%,100% {background-position:0 -60%; opacity:0;}
+  0%,100% {background-position:0 103%; opacity:.42;}
+  50% {background-position:0 -3%; opacity:.92;}
 }
-.page:has(input[data-light-motion]:not(:checked)) .patternBulb { animation:none; opacity:.85; }
-.page:has(input[data-light-motion]:not(:checked)) .lights :is(.leftWire,.rightWire)::after {animation:none; opacity:0;}
 @media (prefers-reduced-motion:reduce) {
-  .patternBulb { animation:none; opacity:.85; }
-  .lights[data-pattern="on"] :is(.leftWire,.rightWire)::after {animation:none; opacity:0;}
-  .motionControl { display:none!important; }
+  .patternBulb,
+  .lights[data-pattern="on"] :is(.leftWire,.rightWire)::after { animation:none!important; }
 }
 .prop { position:absolute; z-index:4; width:auto; height:auto; object-fit:contain; pointer-events:none;
   filter:drop-shadow(1px 4px 4px #29120e49);
@@ -49,9 +45,6 @@
 .winterGuard { z-index:11; width:clamp(20px,6vw,34px); left:8px; top:34px; max-height:97px; }
 .winterOrnament { z-index:11; width:clamp(31px,9vw,44px); right:8px; top:34px; max-height:60px; }
 .footerFrame { border:1px solid #a87951; border-radius:24px; overflow:hidden; background:#211415; }
-.motionControl { position:relative; margin:.3rem auto 0; padding: 6px 9px; display:flex; gap:.5rem; width:max-content; min-height:35px; align-items:center; font-size:.72rem; color:#fbe3bf; }
-.motionControl input { accent-color:#b7744e; width:16px; height:16px; }
-.motionControl input:focus-visible { outline:2px solid #ffcfa2; outline-offset:3px; }
 .promo {
   position: relative; isolation: isolate; overflow:hidden;
   margin: 12px 16px 11px; padding: 58px 22px 34px;
