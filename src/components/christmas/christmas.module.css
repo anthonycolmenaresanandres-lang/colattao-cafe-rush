@@ -1,0 +1,92 @@
+.page {
+  background: radial-gradient(ellipse at 12% 7%, #44262b, transparent 33rem),
+    repeating-linear-gradient(90deg,#230f0e 0,#2b1613 6px,#331b16 9px,#291613 23px);
+}
+.lights { position:absolute; inset:2px; z-index:3; pointer-events:none; user-select:none; }
+.topWire { position:absolute; top:0; left:0; width:100%; height:auto; overflow:visible; }
+.leftWire,.rightWire {
+  position:absolute; top:clamp(7px, 2.05vw, 10px); bottom:9px; width:20px;
+  background:
+    url("/assets/colattao/menu/christmas/vertical-lights.svg") left top / 20px 98px repeat-y,
+    url("/assets/colattao/menu/christmas/garland-wire-side.webp") -1px top / 21px 98px repeat-y;
+  mask-image:linear-gradient(#000 calc(100% - 19px),transparent);
+}
+.leftWire { left:0; }
+.rightWire { right:0; transform:scaleX(-1); }
+.patternBulb { opacity:.92; animation: StringGlow 5s ease-in-out 3 backwards; }
+@keyframes StringGlow {
+  0%, 100% {opacity:.34;}
+  23% {opacity:1; filter:drop-shadow(0 0 3px #ffb53f);}
+  54% {opacity:.36;}
+}
+.lights[data-pattern="on"] :is(.leftWire,.rightWire)::after {
+  content:""; position:absolute; inset:0; opacity:0;
+  background:linear-gradient(180deg,transparent 24%, #ffc460 39%, #fff3b6 50%, #ffd786 59%, transparent 76%) 0 0/100% 210% no-repeat;
+  mask:url("/assets/colattao/menu/christmas/vertical-bulb-mask.svg") left top / 20px 98px repeat-y;
+  animation: SideGlow 5s ease-in-out 3 backwards;
+}
+.lights[data-pattern="on"] .rightWire::after {animation-delay:-2.5s; animation-iteration-count:3.5;}
+@keyframes SideGlow {
+  0%,100% {background-position:0 103%; opacity:.42;}
+  50% {background-position:0 -3%; opacity:.92;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .patternBulb,
+  .lights[data-pattern="on"] :is(.leftWire,.rightWire)::after { animation:none!important; }
+}
+.prop { position:absolute; z-index:4; width:auto; height:auto; object-fit:contain; pointer-events:none;
+  filter:drop-shadow(1px 4px 4px #29120e49);
+}
+.left,.right { top:11px; width:clamp(48px,14vw,78px); max-height:70px; }
+.left { left:12px; object-position:left top; }
+.right { right:12px; object-position:right top; }
+.heroBow { width:clamp(67px,20.5vw,114px); left:1px; top:1px; object-position:left top; }
+.heroGarland { width:clamp(64px,19.5vw,109px); right:1px; bottom:1px; object-position:right bottom; transform:rotate(-10deg); }
+.winterGuard { z-index:11; width:clamp(20px,6vw,34px); left:8px; top:34px; max-height:97px; }
+.winterOrnament { z-index:11; width:clamp(31px,9vw,44px); right:8px; top:34px; max-height:60px; }
+.footerFrame { border:1px solid #a87951; border-radius:24px; overflow:hidden; background:#211415; }
+.promo {
+  position: relative; isolation: isolate; overflow:hidden;
+  margin: 12px 16px 11px; padding: 58px 22px 34px;
+  min-height: 296px; text-align: center;
+  border: 1px solid #bc9363; border-radius: 24px;
+  background:radial-gradient(ellipse at 51% 9%,#65382f 0,#452326 57%,#24141d 100%);
+  box-shadow: inset 0 0 45px #210f135e, 0 10px 32px #09040a50;
+}
+.logo { position:relative; width:clamp(160px, 58%, 248px); height:auto; margin: 0 auto 8px; filter: drop-shadow(0 2px 7px #160e11); }
+.eyebrow { color:#ffe0a8; font-size:.66rem; font-weight:750; letter-spacing:.22em; text-transform:uppercase; }
+.promo h2 { margin: .4rem 0; color:#fff1d8; font: 700 clamp(1.65rem, 7.9vw, 2.45rem)/.99 var(--font-playfair, Georgia),Georgia,serif; text-wrap: balance; text-shadow:0 2px 9px #1b1014; }
+.together { margin: .56rem 0 .96rem; color:#ffe3b6; font:italic 1rem/1.25 Georgia,serif; }
+.promoLink {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  min-height:44px; padding: 8px 17px; color:#fff2db; font-size:.8rem; font-weight:650;
+  border: 1px solid #d5a16b; border-radius:2rem; background:#452026eb;
+}
+.promoLink:hover { background:#652d33; }
+.promoLink:focus-visible { outline: 2px solid #ffe3b1; outline-offset:3px; }
+.category { position:relative; border-color:#caa580; padding-top:clamp(34px,10vw,49px); padding-bottom:clamp(20px,6vw,29px); }
+.category h2 { color:#412425; }
+.winterCard { background: linear-gradient(160deg,#fff3e1,#f1ddc8)!important; border-color:#c8946b!important; }
+.winterCard::before { display:none; }
+.winterHeading {
+  margin: 1px 0 0; overflow:hidden; border: 1px solid #d7ab71;
+  padding: 24px 20px 22px; border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 112%, #537b9d 0%, #2c496a 41%,#192b45 100%);
+  box-shadow: 0 6px 18px #1c2f5233;
+}
+.winterHeading h2 { color:#fff4df!important; font-size:clamp(1.5rem,6.6vw,2.05rem); }
+.winterHeading p { color:#f5e3c8!important; }
+.winterHeading .invite { color: #ffdcad!important; margin-top: .32rem; font:italic 1rem/1.25 Georgia,serif; }
+.drink {
+  display: grid; grid-template-columns: clamp(79px,25vw,114px) minmax(0,1fr);
+  gap:13px; align-items:center; min-height:94px; padding:8px 0 12px;
+  border-bottom:1px solid #9c614648;
+}
+.drink:last-child { border-bottom:0; padding-bottom:1px; }
+.drinkArt {
+  display:block; width:100%; height:auto; aspect-ratio:1.12; object-fit:cover;
+  mix-blend-mode:multiply; mask-image:radial-gradient(ellipse 73% 74% at 50% 48%,#000 62%,transparent 100%);
+}
+.drinkCopy h3 { font:700 1.13rem/1.12 var(--font-playfair, Georgia),Georgia,serif; color:#233956; text-wrap:balance; }
+.drinkCopy p { margin-top:.35rem; font-size:.77rem; line-height:1.43; color:#4e4240; }
+@media (prefers-reduced-motion:reduce) { .page *, .page *::before,.page *::after {scroll-behavior:auto!important;} }
