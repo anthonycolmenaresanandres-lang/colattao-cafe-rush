@@ -11,14 +11,65 @@ const drinkArt: Record<string, [string, number, number]> = {
   "Amaretto Cappuccino": ["amaretto", 320, 235],
 };
 
-export function ChristmasLights({ variant = "section" }: {variant?: "hero" | "section" | "footer"}) {
-  return <div aria-hidden="true" className={`${styles.lights} ${styles[variant]}`}/>;
+type Prop = "bow" | "nutcracker-red" | "ornament" | "garland" | "red-trees" | "baubles";
+
+export function ChristmasCorner({ art, placement }: { art: Prop; placement: "left" | "right" | "heroBow" | "heroGarland" | "winterGuard" | "winterOrnament" }) {
+  return <Image src={`${artPath}/${art}-cutout.webp`} alt="" aria-hidden="true"
+    width={300} height={300} sizes="160px" unoptimized className={`${styles.prop} ${styles[placement]}`} />;
+}
+
+const swag = [[4,10],[119,10],[238,10],[356,10],[476,10]];
+const bulbRows = swag.slice(0, -1).flatMap(([a], segment) => {
+  const [b] = swag[segment+1];
+  return [.16,.365,.588,.805].map((t, i) => ({
+    x: a+(b-a)*t, y: 10+2*(1-t)*t*33, angle: -10+7*((i+segment)%4),
+  }));
+});
+function HorizontalWire({ id, bottom=false, pattern=false }: { id: string; bottom?: boolean; pattern?: boolean }) {
+  return (
+    <svg className={bottom ? styles.bottomWire : styles.topWire} viewBox="0 0 480 54"
+      aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id={`${id}-halo`}>
+          <stop stopColor="#fff0b3" stopOpacity=".82"/><stop offset=".34" stopColor="#ffbe55" stopOpacity=".46"/><stop offset="1" stopColor="#f5a344" stopOpacity="0"/>
+        </radialGradient>
+        <radialGradient id={`${id}-glass`} cx=".39" cy=".63" r=".65">
+          <stop stopColor="#fffef1"/><stop offset=".43" stopColor="#ffe6ae"/><stop offset=".76" stopColor="#f4bd61"/><stop offset="1" stopColor="#aa651d"/>
+        </radialGradient>
+        <path id={`${id}-cord`} d="M4 10 Q60 43 119 10 Q179 43 238 10 Q297 43 356 10 Q418 43 476 10"/>
+      </defs>
+      <use href={`#${id}-cord`} fill="none" stroke="#160d0a" strokeWidth="2.7" transform="translate(0 1.3)" opacity=".37" />
+      <use href={`#${id}-cord`} fill="none" stroke="#332721" strokeWidth="1.85" />
+      <use href={`#${id}-cord`} fill="none" stroke="#a0835a" strokeWidth=".52" transform="translate(0 -.48)" />
+      {swag.map(([x,y])=><g key={x} transform={`translate(${x} ${y})`}>
+        <circle r="2.3" fill="#432c20"/><circle cx="-.45" cy="-.6" r=".79" fill="#d0a36e"/>
+      </g>)}
+      {bulbRows.map(({x,y,angle},index)=><g key={x} transform={`translate(${x} ${y}) rotate(${angle})`}>
+        <path d="M0 -1v4" stroke="#332721" strokeWidth="1.45"/><rect x="-2" y="1.8" width="4" height="3.3" rx=".7" fill="#47352a"/>
+        <g className={pattern ? styles.patternBulb : undefined} style={pattern ? { animationDelay: `${index % 8 * .46 + (bottom ? 2 : 0)}s` } : undefined}>
+          <ellipse cy="7.9" rx="11" ry="10" fill={`url(#${id}-halo)`}/>
+          <path d="M-1.9 4.7Q-2.7 7 0 12.6Q2.7 7 1.9 4.7Z" fill={`url(#${id}-glass)`} stroke="#dc9d4c" strokeWidth=".46"/>
+          <path d="M-.9 6L-.7 8.5" stroke="#fffdf1" strokeWidth=".54" strokeLinecap="round"/>
+        </g>
+      </g>)}
+    </svg>
+  );
+}
+
+export function ChristmasLights({ id, pattern=false }: { id: string; pattern?: boolean }) {
+  return <div aria-hidden="true" className={styles.lights} data-light-frame={id} data-pattern={pattern ? "on" : undefined}>
+    <span className={styles.leftWire}/><span className={styles.rightWire}/>
+    <HorizontalWire id={`${id}-top`} pattern={pattern}/>
+    <HorizontalWire id={`${id}-base`} bottom pattern={pattern}/>
+  </div>;
 }
 
 export function ChristmasPromo() {
   return (
     <section className={styles.promo} aria-labelledby="winter-promo-title">
-      <ChristmasLights variant="hero" />
+      <ChristmasLights id="winter-hero" pattern />
+      <ChristmasCorner art="bow" placement="heroBow" />
+      <ChristmasCorner art="garland" placement="heroGarland" />
       <Image src={appTheme.brand.logoPath} alt={appTheme.brand.displayName}
         width={1024} height={341} preload className={styles.logo} />
       <p className={styles.eyebrow}>Coffee · Community</p>
@@ -27,18 +78,12 @@ export function ChristmasPromo() {
       <a href="#fall-drinks" className={styles.promoLink}>
         Explore winter drinks <span aria-hidden="true">↓</span>
       </a>
+      <label className={styles.motionControl}>
+        <input type="checkbox" defaultChecked data-light-motion />
+        Animate lights
+      </label>
     </section>
   );
-}
-
-export function ChristmasShelf() {
-  return <div className={styles.shelf} aria-hidden="true">
-    <Image src={`${artPath}/nutcracker-shelf.webp`} alt="" width={510} height={602}
-      sizes="220px" unoptimized />
-    <Image src={`${artPath}/plaid-ornament.webp`} alt="" width={530} height={719}
-      sizes="220px" unoptimized />
-    <ChristmasLights />
-  </div>;
 }
 
 export function WinterDrinkItem({item}: { item: MenuItem }) {

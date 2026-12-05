@@ -6,7 +6,7 @@ import appTheme from "@/config/theme";
 import ColattaoGuestNoteForm from "@/components/ColattaoGuestNoteForm";
 import { SITE_URL, SITE_NAME, BRAND_LINKS } from "@/config/site";
 
-import { ChristmasLights, ChristmasPromo, ChristmasShelf, WinterDrinkItem } from "@/components/christmas/ChristmasMenu";
+import { ChristmasCorner, ChristmasLights, ChristmasPromo, WinterDrinkItem } from "@/components/christmas/ChristmasMenu";
 import christmas from "@/components/christmas/christmas.module.css";
 
 const winterDrinks: MenuCategory = {
@@ -202,8 +202,9 @@ function InstagramGlyph() {
 
 function BottomSignature() {
   return (
-    <section className="mt-10 px-4 pb-12">
-      <ChristmasLights variant="footer" />
+    <section className={`relative mt-10 mx-4 px-6 pt-8 pb-14 ${christmas.footerFrame}`}>
+      <ChristmasLights id="winter-footer" />
+      <ChristmasCorner art="red-trees" placement="right" />
       <p className="sr-only">
         Colattao. Follow us on Instagram. Powered by Fina Calle.
       </p>
@@ -389,8 +390,6 @@ export default function MenuPage() {
           const texture = CATEGORY_TEXTURES[category.id] ?? DEFAULT_CATEGORY_TEXTURE;
           return (
             <div key={category.id} className="space-y-4">
-              {index === 1 && <ChristmasShelf />}
-              {index === 4 && <div aria-hidden="true" className={christmas.garland} />}
             <section
               id={category.id}
               className={`${christmas.category} ${isWinter ? christmas.winterCard : ""} menu-card relative scroll-mt-32 overflow-hidden rounded-3xl border border-[#d2b27a]/55 px-5 pb-5 pt-5 shadow-[0_14px_30px_-18px_rgba(27,14,8,0.55)] ring-1 ring-[#fff3d6]/35`}
@@ -411,7 +410,15 @@ export default function MenuPage() {
               </div>
               )}
 
-              <div className="relative z-10"><ChristmasLights /></div>
+              <ChristmasLights id={`winter-${category.id}`} pattern={isWinter} />
+              {isWinter && <ChristmasCorner art="nutcracker-red" placement="winterGuard" />}
+              {isWinter && <ChristmasCorner art="ornament" placement="winterOrnament" />}
+              {index === 1 && <ChristmasCorner art="baubles" placement="right" />}
+              {index === 2 && <ChristmasCorner art="red-trees" placement="left" />}
+              {index === 3 && <ChristmasCorner art="garland" placement="right" />}
+              {index === 4 && <ChristmasCorner art="ornament" placement="left" />}
+              {index === 5 && <ChristmasCorner art="baubles" placement="left" />}
+              {index === 6 && <ChristmasCorner art="bow" placement="right" />}
               <div className={`relative z-10 text-center ${isWinter ? christmas.winterHeading : ""}`}>
                 <p
                   className="text-[10px] uppercase text-[var(--col-gold-deep)]"
