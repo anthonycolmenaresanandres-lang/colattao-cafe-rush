@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { menuCategories as baseCategories, type MenuCategory } from "@/data/colattaoMenu";
+import { menuCategories as baseCategories } from "@/data/colattaoMenu";
 import appTheme from "@/config/theme";
 import ColattaoGuestNoteForm from "@/components/ColattaoGuestNoteForm";
 import { SITE_URL, SITE_NAME, BRAND_LINKS } from "@/config/site";
@@ -9,19 +9,9 @@ import { SITE_URL, SITE_NAME, BRAND_LINKS } from "@/config/site";
 import { ChristmasCorner, ChristmasLights, ChristmasPromo, WinterDrinkItem } from "@/components/christmas/ChristmasMenu";
 import christmas from "@/components/christmas/christmas.module.css";
 
-const winterDrinks: MenuCategory = {
-  // Keep the original hash for old printed QR links and the separate Fall Rush game.
-  id: "fall-drinks",
-  title: "Winter Drinks",
-  note: "Seasonal favorites · Ask us for prices",
-  items: [
-    { name: "The Nutcracker", price: null, description: "White chocolate, macadamia and cinnamon." },
-    { name: "Classic Peppermint Mocha", price: null, description: "Dark chocolate sauce, peppermint syrup and optional whipped topping." },
-    { name: "Gingerbread Matcha", price: null, description: "Matcha, shortbread syrup, house-made ginger syrup and vanilla cold foam." },
-    { name: "Amaretto Cappuccino", price: null, description: "Amaretto syrup, cappuccino and panela topping." },
-  ],
-};
-const menuCategories = baseCategories.map((category) => category.id === winterDrinks.id ? winterDrinks : category);
+import { winterDrinksCategory } from "@/data/colattaoWinter";
+
+const menuCategories = baseCategories.map((category) => category.id === winterDrinksCategory.id ? winterDrinksCategory : category);
 
 export const metadata: Metadata = {
   title: "Menu — Espresso, Matcha, Lattes & Pastries in Virginia Beach",
@@ -305,7 +295,7 @@ export default function MenuPage() {
           <Link
             href="/"
             className="group relative flex min-h-[52px] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#DAAE4F]/75 bg-[linear-gradient(135deg,rgba(218,174,79,0.98)_0%,rgba(248,237,215,0.94)_48%,rgba(218,174,79,0.96)_100%)] px-4 py-2 text-center shadow-[0_10px_26px_-16px_rgba(218,174,79,0.95),inset_0_1px_0_rgba(255,255,255,0.5),inset_0_-2px_0_rgba(29,17,8,0.22)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-15px_rgba(218,174,79,1)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
-            aria-label="Play Colattao Fall Rush"
+            aria-label="Play Colattao Winter Rush"
           >
             {/* Golden-ticket side notches */}
             <span className="pointer-events-none absolute -left-1.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-[#1b0e08]" />
@@ -322,7 +312,7 @@ export default function MenuPage() {
                 Tap to play
               </span>
               <span className="mt-1 text-[13px] font-black uppercase tracking-[0.16em] text-[#1D1108]">
-                PLAY COLATTAO FALL RUSH
+                PLAY COLATTAO WINTER RUSH
               </span>
             </span>
           </Link>
@@ -385,7 +375,7 @@ export default function MenuPage() {
         </section>
 
         {menuCategories.map((category, index) => {
-          const isWinter = category.id === winterDrinks.id;
+          const isWinter = category.id === winterDrinksCategory.id;
           const accent = CATEGORY_ACCENTS[category.id];
           const texture = CATEGORY_TEXTURES[category.id] ?? DEFAULT_CATEGORY_TEXTURE;
           return (

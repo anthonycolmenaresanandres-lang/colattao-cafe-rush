@@ -52,7 +52,7 @@ export default function VisualFlashPass({ payload, onPlayAgain }: VisualFlashPas
           className="brand-wordmark mt-2 text-[30px] leading-tight text-[var(--col-espresso)]"
           style={{ letterSpacing: "0.04em" }}
         >
-          Pass Earned
+          Warm up with Colattao
         </h2>
 
         <div className="ceramic-rule mx-auto my-4 w-3/4" />
@@ -80,6 +80,7 @@ export default function VisualFlashPass({ payload, onPlayAgain }: VisualFlashPas
         >
           {appTheme.ui.playAgainButtonText}
         </button>
+        <a href="/menu#fall-drinks" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#632d32] underline underline-offset-4">Explore winter drinks ↗</a>
       </section>
     </div>
   );

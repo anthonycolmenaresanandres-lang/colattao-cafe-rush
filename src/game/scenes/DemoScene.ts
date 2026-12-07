@@ -349,7 +349,7 @@ export class DemoScene extends Phaser.Scene {
 
     // Status line under HUD
     this.statusText = this.add
-      .text(width / 2, 112, "Fall favorites. Colattao only.", {
+      .text(width / 2, 112, "Cold outside. Warm up with Colattao.", {
         fontFamily: FONT_SANS,
         fontSize: "11px",
         color: "#F5E9D0",
@@ -681,7 +681,7 @@ export class DemoScene extends Phaser.Scene {
     this.currentLevelIndex += 1;
     this.resetLevelState();
     this.refreshHudForLevel();
-    this.statusText?.setText("Fall favorites. Colattao only.");
+    this.statusText?.setText("Cold outside. Warm up with Colattao.");
     this.statusText?.setVisible(!getFallLayout(this.scale.width, this.scale.height).compact);
     this.startRound();
   }

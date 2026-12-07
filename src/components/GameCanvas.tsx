@@ -55,7 +55,7 @@ export default function GameCanvas({ autoStart = false }: { autoStart?: boolean 
         parent: "game-container",
         width: "100%",
         height: "100%",
-        backgroundColor: "#1B0E08",
+        backgroundColor: "#231518",
         scene: [BootScene, DemoScene],
         callbacks: { preBoot: (instance) => {
           gameRef.current = instance;
@@ -107,10 +107,10 @@ export default function GameCanvas({ autoStart = false }: { autoStart?: boolean 
         id="game-container"
         ref={hostRef}
         className="mx-auto h-full min-h-0 w-full overflow-hidden rounded-[20px]"
-        style={{ background: "#1B0E08" }}
+        style={{ background: "#231518" }}
         tabIndex={0}
         role="region"
-        aria-label="Fall Rush. Tap falling drinks for ten points; avoid chain coffee. Enter activates the screen button."
+        aria-label="Winter Rush. Tap falling drinks for ten points; avoid chain coffee. Enter activates the screen button."
         onKeyDown={(event) => {
           if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
             event.preventDefault(); gameRef.current?.events.emit(FALL_ACTION);
@@ -118,12 +118,12 @@ export default function GameCanvas({ autoStart = false }: { autoStart?: boolean 
         }}
         />
         {!ui && <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 text-sm text-[#E7CEAC]" role="status">
-          {failed ? <><p className="max-w-64 text-center">The game could not load. Reload the page to try again.</p><button type="button" className="min-h-11 cursor-pointer border border-gold/50 px-6" onClick={() => window.location.reload()}>Reload page</button></> : "Preparing your fall favorites…"}
+          {failed ? <><p className="max-w-64 text-center">The game could not load. Reload the page to try again.</p><button type="button" className="min-h-11 cursor-pointer border border-gold/50 px-6" onClick={() => window.location.reload()}>Reload page</button></> : "Warming up your winter drinks…"}
         </div>}
         {paused && <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[20px] bg-black/65 font-serif text-3xl text-[#F5E9D0]">Rush paused</div>}
       </div>
       <div className="flex h-11 shrink-0 items-center justify-between px-3 text-[10px] tracking-wide text-[#D9BE99]">
-        <span>{ui?.phase === "playing" ? "TAP DRINKS  +10" : "FOUR FALL FAVORITES"}</span>
+        <span>{ui?.phase === "playing" ? "TAP DRINKS  +10" : "FOUR WINTER SPECIALS"}</span>
         <button type="button" className="min-h-11 min-w-16 px-2 text-xs underline decoration-[#9B6C43] underline-offset-4 disabled:opacity-40"
           onClick={togglePause} disabled={ui?.phase !== "playing"} aria-pressed={paused}>
           {paused ? "Resume" : "Pause"}
