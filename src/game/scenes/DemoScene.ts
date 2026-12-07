@@ -428,7 +428,29 @@ export class DemoScene extends Phaser.Scene {
 
   private createCollectibleArt(key: string, label: string, size: number, bad: boolean) {
     if (this.textures.exists(key)) {
-      const image = this.add.image(0, 0, key);
+      const cardKey = key + "-winter-card";
+      if (!bad && !this.textures.exists(cardKey)) {
+        const source = this.textures.get(key).getSourceImage();
+        const card = this.textures.createCanvas(cardKey, 256, 214);
+        if (card && source instanceof HTMLImageElement && source.naturalWidth > 0 && source.naturalHeight > 0) {
+          const ctx = card.context;
+          ctx.fillStyle = "#fff0d9";
+          ctx.strokeStyle = "#bf806b";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(4, 4, 248, 206, 22);
+          ctx.fill();
+          ctx.stroke();
+          const ratio = Math.min(228 / source.naturalWidth, 186 / source.naturalHeight);
+          const w = source.naturalWidth * ratio;
+          const h = source.naturalHeight * ratio;
+          ctx.drawImage(source, (256 - w) / 2, (214 - h) / 2, w, h);
+          card.refresh();
+        } else if (card) {
+          this.textures.remove(cardKey);
+        }
+      }
+      const image = this.add.image(0, 0, !bad && this.textures.exists(cardKey) ? cardKey : key);
       // Keep aspect ratio; later animation is relative to this base scale.
       image.setScale(size / Math.max(image.width, image.height));
       return image;
