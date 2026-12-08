@@ -55,7 +55,7 @@ export default function GameCanvas({ autoStart = false }: { autoStart?: boolean 
         parent: "game-container",
         width: "100%",
         height: "100%",
-        backgroundColor: "#231518",
+        backgroundColor: "#1B0E08",
         scene: [BootScene, DemoScene],
         callbacks: { preBoot: (instance) => {
           gameRef.current = instance;
@@ -107,7 +107,7 @@ export default function GameCanvas({ autoStart = false }: { autoStart?: boolean 
         id="game-container"
         ref={hostRef}
         className="mx-auto h-full min-h-0 w-full overflow-hidden rounded-[20px]"
-        style={{ background: "#231518" }}
+        style={{ background: "#1B0E08" }}
         tabIndex={0}
         role="region"
         aria-label="Winter Rush. Tap falling drinks for ten points; avoid chain coffee. Enter activates the screen button."

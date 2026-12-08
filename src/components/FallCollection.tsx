@@ -33,7 +33,7 @@ export default function FallCollection({ onPlay, selected, onSelect, focusPlay }
               <span className={styles.titleHint} aria-hidden="true">▶ Tap to play</span>
             </button>
           </h1>
-          <p className={styles.instructions}>Come in from the cold. Catch the winter specials and leave the chain coffee out in the snow.</p>
+          <p className={styles.instructions}>Tap the winter drinks. Avoid the chain coffee.</p>
         </div>
 
         <div className={styles.portrait} aria-label="Featured winter drink">
@@ -42,8 +42,8 @@ export default function FallCollection({ onPlay, selected, onSelect, focusPlay }
             {failed.includes(drink.slug) ? (
               <div className={styles.imageFallback}><span aria-hidden="true">☕</span><p>{drink.label}</p></div>
             ) : (
-              <Image src={drink.image} alt={`${drink.name} illustration`}
-                width={drink.width} height={drink.height} unoptimized loading="eager" fetchPriority={selected === 0 ? "high" : "auto"}
+              <Image src={drink.portrait} alt={`${drink.name} drink preview`}
+                width={720} height={720} unoptimized loading="eager" fetchPriority={selected === 0 ? "high" : "auto"}
                 sizes="(min-width: 900px) 420px, (min-width: 600px) 340px, (max-width: 359px) 260px, 300px"
                 className={styles.drinkImage}
                 onError={() => setFailed((previous) => [...new Set([...previous, drink.slug])])} />
@@ -64,7 +64,7 @@ export default function FallCollection({ onPlay, selected, onSelect, focusPlay }
                   <span className={styles.flavorOption}>
                     <span className={styles.thumbnail} aria-hidden="true">
                       {failed.includes(choice.slug) ? <span className={styles.thumbnailFallback}>☕</span> : (
-                        <Image src={choice.image} alt="" width={choice.width} height={choice.height} unoptimized sizes="72px"
+                        <Image src={choice.sprite} alt="" width={72} height={72} unoptimized sizes="72px"
                           onError={() => setFailed((previous) => [...new Set([...previous, choice.slug])])} />
                       )}
                     </span>

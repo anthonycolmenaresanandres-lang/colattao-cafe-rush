@@ -95,8 +95,8 @@ const LEVELS: LevelConfig[] = [
     name: "Warm-up",
     durationSec: 20,
     targetScore: 120,
-    initialSpawnDelayMs: 500,
-    spawnDelayFloorMs: 340,
+    initialSpawnDelayMs: 450,
+    spawnDelayFloorMs: 305,
     spawnDelayStepMs: 40,
     badRate: 0.20,
     fallMinMs: 1700,
@@ -110,8 +110,8 @@ const LEVELS: LevelConfig[] = [
     name: "Rush Hour",
     durationSec: 25,
     targetScore: 180,
-    initialSpawnDelayMs: 340,
-    spawnDelayFloorMs: 220,
+    initialSpawnDelayMs: 310,
+    spawnDelayFloorMs: 200,
     spawnDelayStepMs: 40,
     badRate: 0.34,
     fallMinMs: 1050,
@@ -125,7 +125,7 @@ const LEVELS: LevelConfig[] = [
     name: "Colattao Lovers Only",
     durationSec: 30,
     targetScore: 300,
-    initialSpawnDelayMs: 220,
+    initialSpawnDelayMs: 205,
     spawnDelayFloorMs: 135,
     spawnDelayStepMs: 28,
     badRate: 0.45,
@@ -428,29 +428,7 @@ export class DemoScene extends Phaser.Scene {
 
   private createCollectibleArt(key: string, label: string, size: number, bad: boolean) {
     if (this.textures.exists(key)) {
-      const cardKey = key + "-winter-card";
-      if (!bad && !this.textures.exists(cardKey)) {
-        const source = this.textures.get(key).getSourceImage();
-        const card = this.textures.createCanvas(cardKey, 256, 214);
-        if (card && source instanceof HTMLImageElement && source.naturalWidth > 0 && source.naturalHeight > 0) {
-          const ctx = card.context;
-          ctx.fillStyle = "#fff0d9";
-          ctx.strokeStyle = "#bf806b";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.roundRect(4, 4, 248, 206, 22);
-          ctx.fill();
-          ctx.stroke();
-          const ratio = Math.min(228 / source.naturalWidth, 186 / source.naturalHeight);
-          const w = source.naturalWidth * ratio;
-          const h = source.naturalHeight * ratio;
-          ctx.drawImage(source, (256 - w) / 2, (214 - h) / 2, w, h);
-          card.refresh();
-        } else if (card) {
-          this.textures.remove(cardKey);
-        }
-      }
-      const image = this.add.image(0, 0, !bad && this.textures.exists(cardKey) ? cardKey : key);
+      const image = this.add.image(0, 0, key);
       // Keep aspect ratio; later animation is relative to this base scale.
       image.setScale(size / Math.max(image.width, image.height));
       return image;
@@ -515,7 +493,7 @@ export class DemoScene extends Phaser.Scene {
     const cfg = this.level;
     const elapsed = cfg.durationSec - this.timeLeft;
     const fallBonus = Math.min(cfg.fallSpeedupCapMs, Math.floor(elapsed / 5) * cfg.fallSpeedupStepMs);
-    const fallDuration = Phaser.Math.Between(Math.max(550, cfg.fallMinMs - fallBonus), Math.max(850, cfg.fallMaxMs - fallBonus));
+    const fallDuration = Phaser.Math.Between(Math.max(500, Math.round((cfg.fallMinMs - fallBonus) * 0.88)), Math.max(750, Math.round((cfg.fallMaxMs - fallBonus) * 0.88)));
     const kind: FallingKind = Math.random() < cfg.badRate ? "bad" : "good";
     const drink = Phaser.Utils.Array.GetRandom(GOOD_ITEMS) ?? { key: "missing-drink", label: "Coffee" };
     const key = kind === "bad" ? ASSET_KEYS.bad : drink.key;
