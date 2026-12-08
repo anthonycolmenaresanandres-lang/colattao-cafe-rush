@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WinterRushButton from "./WinterRushButton";
 import Image from "next/image";
 import Link from "next/link";
 import { menuCategories as baseCategories } from "@/data/colattaoMenu";
@@ -290,25 +291,9 @@ export default function MenuPage() {
       <h1 className="sr-only">
         Colattao Coffee House Menu — Espresso, Matcha, Lattes &amp; Pastries in Virginia Beach, VA
       </h1>
-      <header className="sticky top-0 z-50 border-b border-[#DAAE4F]/25 bg-[linear-gradient(180deg,#211107_0%,#1D1108_72%,#140A02_100%)] px-3 py-2 shadow-[0_12px_28px_-18px_rgba(0,0,0,0.9)]">
+      <header className="relative z-10 px-3 py-2">
         <nav className="mx-auto w-full max-w-[360px]">
-          <Link
-            href="/"
-            aria-label="Play Winter Rush"
-            className="group relative isolate mx-auto flex aspect-[3/1] min-h-[52px] w-full max-w-[300px] items-center justify-center overflow-hidden rounded-xl bg-[#0b2440] px-3 text-center text-sm font-black uppercase tracking-[0.12em] text-[#FFF1D4] outline-none transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
-          >
-            <span aria-hidden="true">▶ Play Winter Rush</span>
-            <Image
-              src="/assets/colattao/menu/winter-rush-ice-cta.webp"
-              alt=""
-              aria-hidden="true"
-              fill
-              unoptimized
-              loading="eager"
-              sizes="(max-width: 324px) calc(100vw - 24px), 300px"
-              className="pointer-events-none scale-[1.10] object-cover object-[50%_62%]"
-            />
-          </Link>
+          <WinterRushButton />
         </nav>
       </header>
       <ChristmasPromo />
