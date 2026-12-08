@@ -294,27 +294,20 @@ export default function MenuPage() {
         <nav className="mx-auto w-full max-w-[360px]">
           <Link
             href="/"
-            className="group relative flex min-h-[52px] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#DAAE4F]/75 bg-[linear-gradient(135deg,rgba(218,174,79,0.98)_0%,rgba(248,237,215,0.94)_48%,rgba(218,174,79,0.96)_100%)] px-4 py-2 text-center shadow-[0_10px_26px_-16px_rgba(218,174,79,0.95),inset_0_1px_0_rgba(255,255,255,0.5),inset_0_-2px_0_rgba(29,17,8,0.22)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-15px_rgba(218,174,79,1)] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
-            aria-label="Play Colattao Winter Rush"
+            aria-label="Play Winter Rush"
+            className="group relative isolate mx-auto flex aspect-[3/1] min-h-[52px] w-full max-w-[300px] items-center justify-center overflow-hidden rounded-xl bg-[#0b2440] px-3 text-center text-sm font-black uppercase tracking-[0.12em] text-[#FFF1D4] outline-none transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
           >
-            {/* Golden-ticket side notches */}
-            <span className="pointer-events-none absolute -left-1.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-[#1b0e08]" />
-            <span className="pointer-events-none absolute -right-1.5 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-[#1b0e08]" />
-
-            {/* White shine */}
-            <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_25%_15%,rgba(255,255,255,0.55),transparent_45%)] opacity-80" />
-
-            {/* Inner dark hairline */}
-            <span className="pointer-events-none absolute inset-[3px] rounded-xl ring-1 ring-inset ring-[#1D1108]/18" />
-
-            <span className="relative flex flex-col items-center leading-none">
-              <span className="text-[8px] font-bold uppercase tracking-[0.22em] text-[#5a330e]/80">
-                Tap to play
-              </span>
-              <span className="mt-1 text-[13px] font-black uppercase tracking-[0.16em] text-[#1D1108]">
-                PLAY COLATTAO WINTER RUSH
-              </span>
-            </span>
+            <span aria-hidden="true">▶ Play Winter Rush</span>
+            <Image
+              src="/assets/colattao/menu/winter-rush-ice-cta.webp"
+              alt=""
+              aria-hidden="true"
+              fill
+              unoptimized
+              loading="eager"
+              sizes="(max-width: 324px) calc(100vw - 24px), 300px"
+              className="pointer-events-none scale-[1.10] object-cover object-[50%_62%]"
+            />
           </Link>
         </nav>
       </header>
