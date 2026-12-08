@@ -1,3 +1,5 @@
+import { winterDrinks, winterGameTitle } from "@/data/colattaoWinter";
+
 /**
  * Master theme config — single source of truth for the white-label
  * Café Rush template.
@@ -117,24 +119,19 @@ export const appTheme: ThemeConfig = {
 
   game: {
     gameId: "colattao-rush",
-    title: "Fall Rush",
-    subtitle: "Tap the fall drinks. Avoid the chain coffee.",
+    title: winterGameTitle,
+    subtitle: "Catch the winter specials. Avoid the chain coffee.",
     assets: {
       // TODO: verify asset path — no dedicated "player" sprite today; the
       // current build uses tap-on-falling-items mechanics without an avatar.
       player: "/assets/colattao/logo/colattao-logo.png",
-      goodItems: [
-        "/assets/colattao/game/fall/pumpkin-pie.webp",
-        "/assets/colattao/game/fall/caramel-apple.webp",
-        "/assets/colattao/game/fall/campfire.webp",
-        "/assets/colattao/game/fall/maple-pecan.webp",
-      ],
-      goodItemLabels: ["Pumpkin Pie", "Caramel Apple", "Campfire", "Maple Pecan"],
+      goodItems: winterDrinks.map((drink) => drink.image),
+      goodItemLabels: winterDrinks.map((drink) => drink.name),
       badItems: [
         "/assets/colattao/items/seafarers-bad.png",
       ],
-      background: "/assets/colattao/backgrounds/colattao-bg-fall.webp",
-      season: "fall",
+      background: "/assets/colattao/backgrounds/colattao-bg-winter.webp",
+      season: "winter",
       // Reference-only — placeholders, not active in gameplay yet.
       seasonalStickers: [
         "/assets/colattao/game/stickers/original-sticker.png",
@@ -143,7 +140,7 @@ export const appTheme: ThemeConfig = {
       ],
     },
     copy: {
-      winMessage: "You brewed greatness.",
+      winMessage: "You warmed up with Colattao. Find your winter favorite on the menu.",
       milestoneLossMessage:
         "100 losses? At this point, the chain coffee has a rewards program for you.",
       // Source of truth for rotating bad-tap lines for white-label voice.
