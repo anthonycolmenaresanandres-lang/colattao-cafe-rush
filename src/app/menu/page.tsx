@@ -291,8 +291,8 @@ export default function MenuPage() {
       <h1 className="sr-only">
         Colattao Coffee House Menu — Espresso, Matcha, Lattes &amp; Pastries in Virginia Beach, VA
       </h1>
-      <header className="relative z-10 px-3 py-2">
-        <nav className="mx-auto w-full max-w-[360px]">
+      <header className="pointer-events-none sticky top-0 z-50 px-3 py-2">
+        <nav className="mx-auto w-full max-w-[360px] [&_a]:pointer-events-auto">
           <WinterRushButton />
         </nav>
       </header>
