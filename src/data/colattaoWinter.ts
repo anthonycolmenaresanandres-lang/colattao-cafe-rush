@@ -13,7 +13,9 @@ export const winterDrinks = [
     description: "Matcha, shortbread syrup, house-made ginger syrup and vanilla cold foam.", note: "Matcha · Ginger · Vanilla cold foam" },
   { name: "Amaretto Cappuccino", label: "Amaretto Cappuccino", slug: "amaretto", width: 320, height: 235,
     description: "Amaretto syrup, cappuccino and panela topping.", note: "Amaretto · Espresso · Panela" },
-].map((drink) => ({ ...drink, image: `${artPath}/${drink.slug}.webp` }));
+].map((drink) => ({ ...drink, image: `${artPath}/${drink.slug}.webp`,
+  portrait: `/assets/colattao/collection/winter/${drink.slug}.webp`,
+  sprite: `/assets/colattao/game/winter/${drink.slug}.webp` }));
 
 export const winterDrinksCategory: MenuCategory = {
   // Legacy anchor stays valid for printed QR codes and old links.

@@ -125,12 +125,12 @@ export const appTheme: ThemeConfig = {
       // TODO: verify asset path — no dedicated "player" sprite today; the
       // current build uses tap-on-falling-items mechanics without an avatar.
       player: "/assets/colattao/logo/colattao-logo.png",
-      goodItems: winterDrinks.map((drink) => drink.image),
+      goodItems: winterDrinks.map((drink) => drink.sprite),
       goodItemLabels: winterDrinks.map((drink) => drink.name),
       badItems: [
         "/assets/colattao/items/seafarers-bad.png",
       ],
-      background: "/assets/colattao/backgrounds/colattao-bg-winter.webp",
+      background: "/assets/colattao/backgrounds/colattao-bg-winter-charcoal.webp",
       season: "winter",
       // Reference-only — placeholders, not active in gameplay yet.
       seasonalStickers: [
