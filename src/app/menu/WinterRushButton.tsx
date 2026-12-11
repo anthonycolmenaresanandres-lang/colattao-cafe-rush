@@ -1,12 +1,11 @@
-import Link from "next/link";
 import styles from "./WinterRushButton.module.css";
 
 // Vector clips follow the approved artwork. The original WebP remains untouched.
 export default function WinterRushButton() {
   return (
-    <Link
+    <a
       href="/"
-      aria-label="Play Winter Rush"
+      aria-label="Play Colattao Dash"
       className="mx-auto block min-h-[52px] w-full max-w-[300px] rounded-lg text-[#FFF1D4] outline-none hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
     >
       <svg
@@ -21,10 +20,12 @@ export default function WinterRushButton() {
           <clipPath id="winter-rush-ice-drip-left"><path d="M208 347L210 348L211 354L212 354L212 356L215 359L215 365L214 365L214 367L211 370L206 370L202 366L202 361L203 361L204 356L207 353Z" /></clipPath>
           <clipPath id="winter-rush-ice-drip-right"><path d="M752 330L754 330L756 336L758 337L758 345L755 348L751 348L747 344L747 342L750 342L750 343L754 344L757 341L755 339L754 335L753 334L751 335Z" /></clipPath>
         </defs>
-        <text x="480" y="245" textAnchor="middle" fill="currentColor" fontSize="70" fontWeight="900">
-          ▶ PLAY WINTER RUSH
-        </text>
         <use href="#winter-rush-ice-art" clipPath="url(#winter-rush-ice-face)" />
+        <rect x="132" y="176" width="701" height="80" rx="13" fill="#031c3b" />
+        <path d="M157 193 L157 239 L195 216 Z" fill="#fff6df" />
+        <text x="516" y="236" textAnchor="middle" fill="#fff1d4" fontFamily="system-ui, sans-serif" fontSize="53" fontWeight="900" textLength="599" lengthAdjust="spacingAndGlyphs">
+          PLAY COLATTAO DASH
+        </text>
         <g className={styles.leftDrip}>
           <use href="#winter-rush-ice-art" clipPath="url(#winter-rush-ice-drip-left)" />
         </g>
@@ -32,6 +33,6 @@ export default function WinterRushButton() {
           <use href="#winter-rush-ice-art" clipPath="url(#winter-rush-ice-drip-right)" />
         </g>
       </svg>
-    </Link>
+    </a>
   );
 }
