@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from "next";
-import { Inter, Playfair_Display, Press_Start_2P, Cinzel } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import "./colattao-fonts.css";
 import "./globals.css";
 import {
   SITE_URL,
@@ -11,36 +11,6 @@ import {
   BRAND_LINKS,
   GOOGLE_SITE_VERIFICATION,
 } from "@/config/site";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["500", "600", "700"],
-});
-
-// Retro arcade display font for the Penalty Rush character-select screen.
-const pressStart = Press_Start_2P({
-  variable: "--font-pixel",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
-});
-
-// Engraved Roman capitals — the stoic, sovereign display face for the
-// Be Free Craft Ice Cream prospect site (monument/coinage gravitas).
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "600", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -145,7 +115,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${pressStart.variable} ${cinzel.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col bg-colattao-page">
         <script
