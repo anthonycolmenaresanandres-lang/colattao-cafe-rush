@@ -16,6 +16,7 @@ export interface MenuCategory {
   /** Shown under the category title */
   note?: string;
   items: MenuItem[];
+  pastryCaseItems?: MenuItem[];
 }
 
 export const menuCategories: MenuCategory[] = [
@@ -156,8 +157,25 @@ export const menuCategories: MenuCategory[] = [
       { name: "Empanadas, Chicken / Beef", price: "$6.50", needsConfirmation: true },
       { name: "Cruffin", price: "$6.50", needsConfirmation: true },
       { name: "Lemon Blueberry Mascarpone", price: "$8.75", needsConfirmation: true },
-      { name: "Royal Cheesecake", price: "$12.00", needsConfirmation: true },
+      {
+        name: "Royal Cheesecake",
+        price: "$12.00",
+        description: "Ask about Pistachio and Peppermint Chocolate Cookie Crust.",
+        needsConfirmation: true,
+      },
       { name: "Almond Croissant", price: "$4.95", needsConfirmation: true },
+    ],
+    pastryCaseItems: [
+      { name: "Lemon Italian Cake", price: "Ask" },
+      { name: "Chocolate Mousse Cake", price: "Ask" },
+      { name: "Churro Bundt Cake", price: "Ask" },
+      { name: "Marshmallow Cookie Dough Cake", price: "Ask" },
+      { name: "Chocolate Chip Cake", price: "Ask" },
+      { name: "Raspberry Donut Cheesecake", price: "Ask" },
+      { name: "Mango Guava Cheesecake", price: "Ask" },
+      { name: "Flan Cake", price: "Ask", description: "Strawberry, Vanilla, or Chocolate." },
+      { name: "Pistachio Tres Leches", price: "Ask" },
+      { name: "Dubai Chocolate Torte", price: "Ask" },
     ],
   },
 ];
