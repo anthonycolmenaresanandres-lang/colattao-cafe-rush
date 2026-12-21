@@ -33,6 +33,7 @@ export default function PastryCase({ items }: { items: Pastry[] }) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const previousScroll = useRef(0);
   const [selected, setSelected] = useState<Pastry | null>(null);
   useLayoutEffect(() => {
     if (selected && !dialog.current?.open) dialog.current?.showModal();
@@ -49,6 +50,7 @@ export default function PastryCase({ items }: { items: Pastry[] }) {
           <li key={item.name}>
             <button type="button" aria-haspopup="dialog" className={styles.card} onClick={(event) => {
               opener.current = event.currentTarget;
+              previousScroll.current = window.scrollY;
               setSelected(item);
             }}>
               <PastryPhoto photo={photos[item.name]} />
@@ -68,6 +70,7 @@ export default function PastryCase({ items }: { items: Pastry[] }) {
       }} onClose={() => {
         setSelected(null);
         opener.current?.focus({ preventScroll: true });
+        window.scrollTo({ top: previousScroll.current, behavior: "instant" });
       }}>
         <div className={styles.dialogHeading}>
           <h4 id={`${id}-dessert`}>{selected?.name}</h4>
