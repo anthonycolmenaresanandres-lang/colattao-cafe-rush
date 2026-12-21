@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
+import PastryCase from "./PastryCase";
 import WinterRushButton from "./WinterRushButton";
 import Image from "next/image";
 import Link from "next/link";
@@ -421,7 +421,7 @@ export default function MenuPage() {
               </div>
 
               <ul className={`relative z-10 mt-4 ${isWinter ? "" : "space-y-3"}`}>
-                {[...category.items, ...(category.pastryCaseItems ?? [])].map((item, itemIndex) => {
+                {category.items.map((item) => {
                   if (isWinter) return <WinterDrinkItem key={item.name} item={item} />;
                   const itemDetail = ITEM_DETAILS[item.name];
                   const hasCombinedDetails =
@@ -429,13 +429,7 @@ export default function MenuPage() {
                     Boolean(item.description && COLLAPSIBLE_DESCRIPTION_ITEMS.has(item.name));
 
                   return (
-                    <Fragment key={item.name}>
-                    {category.pastryCaseItems && itemIndex === category.items.length && (
-                      <li className="border-t border-[#d2b27a]/55 pt-4 text-[var(--col-espresso)]">
-                        <h3 className="text-sm font-bold">From the Pastry Case</h3>
-                      </li>
-                    )}
-                    <li className="flex items-start gap-2 text-[var(--col-espresso)]">
+                    <li key={item.name} className="flex items-start gap-2 text-[var(--col-espresso)]">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline">
                           <span
@@ -482,10 +476,10 @@ export default function MenuPage() {
                         {item.price ?? "ask"}
                       </span>
                     </li>
-                    </Fragment>
                   );
                 })}
               </ul>
+              {!!category.pastryCaseItems?.length && <PastryCase items={category.pastryCaseItems} />}
             </section>
             </div>
           );
