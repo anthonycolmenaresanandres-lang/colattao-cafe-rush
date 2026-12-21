@@ -1,6 +1,7 @@
 # HANDOFF
 
 ## STARTED
+- [2026-12-21 06:28:45] Session started
 - [2026-08-15 18:26:26] Session started
 - [2026-08-15 17:24:14] Session started
 - [2026-06-04 14:28:25] Session started
@@ -80,6 +81,7 @@
 - [2026-05-23 08:36:15] Session started
 
 ## DONE
+- [2026-12-21 06:30:26] Colattao pastry-case staging: isolated menu UI and compressed illustration crops. Production, menu data, Dash, winter and Guest Notes behavior are protected. No 360 assets.
 - [2026-08-15 17:58:00] Committed and pushed ac9b551 on codex/matcha-drink-promo; Git preview dpl_Ba86KCJRnZvHHi4mkZbahGzSDaZQ is Ready and hosted mobile visual, CTA navigation, gameplay, three-flavor asset, route, overflow, and browser-error checks passed.
 - [2026-08-15 17:38:28] Targeted ESLint, production build, scoped diffs, live-route HTTP checks, three-flavor asset checks, mobile gameplay/navigation, resize/overflow, menu conversion, visual inspection, and asset-failure playability checks passed locally.
 - [2026-08-15 17:24:49] Changed only the menu game CTA href, accessible label, and visible copy to promote the existing three-flavor Matcha Lemonade Rush; Penalty Rush remains reachable but is no longer promoted from `/menu`.
@@ -155,6 +157,7 @@
 - [2026-05-23 08:38:22] Scaffolded fresh Next.js TypeScript Tailwind app in temporary child folder
 
 ## NEXT
+- [2026-12-21 06:30:26] Verify preview and mobile QA before the scheduled release; revert only the pastry-case merge on a confirmed regression.
 - [2026-08-15 18:26:36] Create the ready PR at exact head, require successful checks, squash-merge to main, wait for Vercel production, and verify live /menu to Matcha Lemonade Rush gameplay.
 - [2026-08-15 17:58:05] Anthony reviews the protected Matcha Lemonade preview; merge and production deployment require his explicit approval. Production remains unchanged.
 - [2026-08-15 17:38:28] Commit and push the scoped branch, deploy and inspect a Vercel preview, then stop before production pending Anthony approval.

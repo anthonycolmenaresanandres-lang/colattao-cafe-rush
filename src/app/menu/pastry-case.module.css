@@ -1,0 +1,76 @@
+.case {
+  position: relative;
+  margin-block-start: 1.5rem;
+  overflow: clip;
+  border: 1px solid #ae7c43;
+  border-radius: 1rem;
+  background: #281614;
+  color: #fff1d5;
+  box-shadow: 0 9px 24px #2c171c36;
+}
+.banner {
+  padding: 1.45rem .5rem .85rem;
+  text-align: center;
+  background: linear-gradient(180deg, #23182a80, #26161a 92%), url('/assets/colattao/pastry-case/cafe.webp') center top/cover;
+  border-bottom: 3px solid #aa7544;
+}
+.banner h3 { font: 700 clamp(1.27rem, 5vw, 1.9rem)/1.15 Georgia, serif; text-shadow: 0 2px 4px #140e0b; }
+.banner p, .foot { font-size: .75rem; }
+.banner p { margin-top: .35rem; }
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .75rem .55rem;
+  padding: .75rem .55rem;
+}
+.shelves li { min-width: 0; display: flex; border-bottom: 3px solid #96714c; padding-bottom: .38rem; }
+.card {
+  display: grid;
+  width: 100%;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  background: #f6e4c3;
+  color: #2a1514;
+  border-radius: .65rem;
+  text-align: center;
+  cursor: pointer;
+  scroll-margin-top: 6rem;
+}
+.photo, .largePhoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 20/11;
+  background: radial-gradient(ellipse at 50% 0%, #704322, #251815 75%);
+}
+.photo img, .largePhoto img { object-fit: cover; }
+.ornament { color: #f0cc85; font: 2.2rem Georgia, serif; }
+.label { display: flex; flex-direction: column; gap: .2rem; justify-content: center; padding: .42rem .25rem; font-size: .75rem; line-height: 1.25; }
+.label strong { font: 700 .9rem/1.12 Georgia, serif; overflow-wrap: anywhere; }
+.foot { margin: 0; padding: 0 .7rem .8rem; text-align: center; }
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(35rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .85rem;
+  border: 1px solid #b38755;
+  border-radius: 1rem;
+  background: #fff2d9;
+  color: #2e190e;
+  box-shadow: 0 16px 70px #140c0a90;
+}
+.dialog::backdrop { background: #1b141cbe; }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+.dialogHeading { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; margin-bottom: .65rem; }
+.dialogHeading h4 { font: 700 1.4rem/1.1 Georgia, serif; align-self: center; }
+.dialogHeading button { min-height: 44px; border-radius: .5rem; background: #342126; color: #fff4e2; padding: 0 .7rem; cursor: pointer; }
+.card:focus-visible, .dialogHeading button:focus-visible { outline: 3px solid #2a63bd; outline-offset: 2px; }
+.largePhoto { border-radius: .65rem; overflow: hidden; }
+.largePhoto img { object-fit: contain; }
+.dialog p { margin-top: .5rem; }
+.disclaimer { font-size: .75rem; }
+@media (min-width: 580px) { .shelves { grid-template-columns: repeat(3,minmax(0,1fr)); padding-inline: 1rem; } }
