@@ -289,6 +289,12 @@ export default function MenuPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildMenuJsonLd()) }}
       />
+      <a
+        href="#menu-categories"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#1b0e08] focus:px-4 focus:py-3 focus:text-[#fff4df] focus:outline-2 focus:outline-offset-2 focus:outline-[#fff4df]"
+      >
+        Skip to menu categories
+      </a>
       <h1 className="sr-only">
         Colattao Coffee House Menu — Espresso, Matcha, Lattes &amp; Pastries in Virginia Beach, VA
       </h1>
@@ -313,7 +319,7 @@ export default function MenuPage() {
       <div className="relative z-10 flex-1 space-y-4 px-4 py-2">
         {/* Deep-link target so /menu#menu (e.g. from the R&D lab) lands on the categories. */}
         <div id="menu" aria-hidden="true" className="scroll-mt-32" />
-        <section className="mx-1 -mt-1 pb-1">
+        <section id="menu-categories" tabIndex={-1} aria-label="Browse menu categories" className="mx-1 -mt-1 scroll-mt-32 pb-1">
           <div className="pointer-events-none h-4 bg-gradient-to-b from-[#1b0e08]/0 to-[#1b0e08]/28" />
           <details className="group mt-1 overflow-hidden rounded-[22px] border border-[#d2b27a]/60 bg-[linear-gradient(180deg,rgba(42,21,13,0.88),rgba(24,11,6,0.92))] shadow-[0_16px_30px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,231,184,0.12)]">
             <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[#ffe7b8] transition duration-200 hover:bg-[#3a1d12]/45 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8edd7]">
@@ -448,9 +454,9 @@ export default function MenuPage() {
                         </div>
                         {hasCombinedDetails ? (
                           <details className="group mt-1.5">
-                            <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-full border border-[#d2b27a]/45 bg-[#f8edd7]/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--col-espresso-3)]/80 transition-colors hover:bg-[#f8edd7]/65 hover:text-[var(--col-espresso-2)]">
+                            <summary aria-label={`Details for ${item.name}`} className="inline-flex cursor-pointer list-none items-center gap-1 rounded-full border border-[#d2b27a]/45 bg-[#f8edd7]/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--col-espresso-3)]/80 transition-colors hover:bg-[#f8edd7]/65 hover:text-[var(--col-espresso-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#412425]">
                               Details
-                              <span className="text-[9px] transition-transform group-open:rotate-180">▾</span>
+                              <span aria-hidden="true" className="text-[9px] transition-transform group-open:rotate-180">▾</span>
                             </summary>
                             <div className="mt-1.5 max-w-[220px] rounded-xl border border-[#d2b27a]/35 bg-[#f8edd7]/45 p-2 shadow-[0_8px_16px_-14px_rgba(27,14,8,0.45)]">
                               {item.description && (
