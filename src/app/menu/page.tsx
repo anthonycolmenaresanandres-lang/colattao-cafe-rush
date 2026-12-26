@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import WinterRushButton from "./WinterRushButton";
 import Image from "next/image";
-import Link from "next/link";
 import { menuCategories as baseCategories } from "@/data/colattaoMenu";
 import appTheme from "@/config/theme";
 import ColattaoGuestNoteForm from "@/components/ColattaoGuestNoteForm";
@@ -215,7 +214,7 @@ function BottomSignature() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Visit Colattao Coffee House website"
-          className="rounded-2xl transition hover:opacity-90 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8EDD7]"
+          className="rounded-2xl transition hover:opacity-90 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8EDD7]"
         >
           <Image
             src={appTheme.brand.logoPath}
@@ -232,7 +231,7 @@ function BottomSignature() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Follow Colattao Coffee House on Instagram"
-          className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#DAAE4F]/55 bg-[#2a150d]/50 px-5 py-2.5 text-[#F8EDD7] shadow-[inset_0_1px_0_rgba(248,237,215,0.1)] transition duration-200 hover:-translate-y-0.5 hover:border-[#DAAE4F]/85 hover:bg-[#3a1d12]/60 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
+          className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#DAAE4F]/55 bg-[#2a150d]/50 px-5 py-2.5 text-[#F8EDD7] shadow-[inset_0_1px_0_rgba(248,237,215,0.1)] transition duration-200 hover:-translate-y-0.5 hover:border-[#DAAE4F]/85 hover:bg-[#3a1d12]/60 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
         >
           <span className="text-[#DAAE4F] transition-colors group-hover:text-[#F8EDD7]">
             <InstagramGlyph />
@@ -251,7 +250,7 @@ function BottomSignature() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Powered by Fina Calle"
-          className="group mt-10 flex flex-col items-center gap-2 rounded-2xl px-3 py-1.5 transition hover:opacity-90 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
+          className="group mt-10 flex flex-col items-center gap-2 rounded-2xl px-3 py-1.5 transition hover:opacity-90 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
         >
           <span className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#DAAE4F]/70">
             Powered by
@@ -271,7 +270,7 @@ function BottomSignature() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Visit Fina Calle"
-          className="group mt-4 inline-flex items-center gap-1.5 text-[#DAAE4F]/55 transition hover:text-[#DAAE4F]/85 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
+          className="group mt-4 inline-flex items-center gap-1.5 text-[#DAAE4F]/55 transition hover:text-[#DAAE4F]/85 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
         >
           <InstagramGlyph />
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em]">Fina Calle</span>
@@ -289,6 +288,12 @@ export default function MenuPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildMenuJsonLd()) }}
       />
+      <a
+        href="#menu-categories"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#1b0e08] focus:px-4 focus:py-3 focus:text-[#fff4df] focus:outline-2 focus:outline-offset-2 focus:outline-[#fff4df]"
+      >
+        Skip to menu categories
+      </a>
       <h1 className="sr-only">
         Colattao Coffee House Menu — Espresso, Matcha, Lattes &amp; Pastries in Virginia Beach, VA
       </h1>
@@ -313,10 +318,10 @@ export default function MenuPage() {
       <div className="relative z-10 flex-1 space-y-4 px-4 py-2">
         {/* Deep-link target so /menu#menu (e.g. from the R&D lab) lands on the categories. */}
         <div id="menu" aria-hidden="true" className="scroll-mt-32" />
-        <section className="mx-1 -mt-1 pb-1">
+        <section id="menu-categories" tabIndex={-1} aria-label="Browse menu categories" className="mx-1 -mt-1 scroll-mt-32 pb-1">
           <div className="pointer-events-none h-4 bg-gradient-to-b from-[#1b0e08]/0 to-[#1b0e08]/28" />
           <details className="group mt-1 overflow-hidden rounded-[22px] border border-[#d2b27a]/60 bg-[linear-gradient(180deg,rgba(42,21,13,0.88),rgba(24,11,6,0.92))] shadow-[0_16px_30px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,231,184,0.12)]">
-            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[#ffe7b8] transition duration-200 hover:bg-[#3a1d12]/45 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8edd7]">
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[#ffe7b8] transition duration-200 hover:bg-[#3a1d12]/45 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8edd7]">
               <span className="flex flex-col">
                 <span className="text-[8px] font-bold uppercase tracking-[0.26em] text-[#daae4f]/78">
                   Browse menu
@@ -342,7 +347,7 @@ export default function MenuPage() {
                     <a
                       key={c.id}
                       href={`#${c.id}`}
-                      className="rounded-2xl border border-[#d2b27a]/32 bg-[#f8edd7]/7 px-3.5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#f8edd7]/90 transition duration-200 hover:border-[#daae4f]/68 hover:bg-[#daae4f]/12 hover:text-[#fff6df] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8edd7]"
+                      className="rounded-2xl border border-[#d2b27a]/32 bg-[#f8edd7]/7 px-3.5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#f8edd7]/90 transition duration-200 hover:border-[#daae4f]/68 hover:bg-[#daae4f]/12 hover:text-[#fff6df] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8edd7]"
                     >
                       {c.title}
                     </a>
@@ -448,9 +453,9 @@ export default function MenuPage() {
                         </div>
                         {hasCombinedDetails ? (
                           <details className="group mt-1.5">
-                            <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-full border border-[#d2b27a]/45 bg-[#f8edd7]/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--col-espresso-3)]/80 transition-colors hover:bg-[#f8edd7]/65 hover:text-[var(--col-espresso-2)]">
+                            <summary aria-label={`Details for ${item.name}`} className="inline-flex cursor-pointer list-none items-center gap-1 rounded-full border border-[#d2b27a]/45 bg-[#f8edd7]/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--col-espresso-3)]/80 transition-colors hover:bg-[#f8edd7]/65 hover:text-[var(--col-espresso-2)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#412425]">
                               Details
-                              <span className="text-[9px] transition-transform group-open:rotate-180">▾</span>
+                              <span aria-hidden="true" className="text-[9px] transition-transform group-open:rotate-180">▾</span>
                             </summary>
                             <div className="mt-1.5 max-w-[220px] rounded-xl border border-[#d2b27a]/35 bg-[#f8edd7]/45 p-2 shadow-[0_8px_16px_-14px_rgba(27,14,8,0.45)]">
                               {item.description && (

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Preserve full-document navigation to the existing game entry point. */
 import styles from "./WinterRushButton.module.css";
 
 // Vector clips follow the approved artwork. The original WebP remains untouched.
@@ -6,7 +7,7 @@ export default function WinterRushButton() {
     <a
       href="/"
       aria-label="Play Colattao Dash"
-      className="mx-auto block min-h-[52px] w-full max-w-[300px] rounded-lg text-[#FFF1D4] outline-none hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
+      className="mx-auto block min-h-[52px] w-full max-w-[300px] rounded-lg text-[#FFF1D4] hover:brightness-110 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8EDD7]"
     >
       <svg
         viewBox="69 123 820 284"
